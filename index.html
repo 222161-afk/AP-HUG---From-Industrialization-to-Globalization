@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Tools of Agriculture & the Industrial Revolution</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", sans-serif;
+    }
+
+    body {
+      background-color: #0f172a;
+      color: #e5e7eb;
+      line-height: 1.7;
+    }
+
+    section {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4rem 8%;
+    }
+
+    .content {
+      max-width: 1100px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+      opacity: 0;
+      transform: translateY(60px);
+      transition: all 0.9s ease;
+    }
+
+    .content.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    h1, h2 {
+      color: #fbbf24;
+      margin-bottom: 1rem;
+    }
+
+    p {
+      font-size: 1.05rem;
+      color: #d1d5db;
+    }
+
+    img {
+      width: 100%;
+      border-radius: 14px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    }
+
+    .hero {
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 3.2rem;
+    }
+
+    .hero p {
+      font-size: 1.3rem;
+      margin-top: 1rem;
+    }
+
+    @media (max-width: 900px) {
+      .content {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HERO -->
+  <section>
+    <div class="content hero show">
+      <div>
+        <h1>Tools of Agriculture</h1>
+        <p>The Transformation of Farming During the Industrial Revolution</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COTTAGE INDUSTRY -->
+  <section>
+    <div class="content">
+      <div>
+        <h2>Cottage Industry (Pre‑Industrial)</h2>
+        <p>
+          Before the Industrial Revolution, agricultural tools were handmade and relied
+          heavily on human and animal labor. Farmers used simple tools such as hoes,
+          plows, axes, woven baskets, and shovels. These tools were durable but inefficient,
+          producing low yields per acre — a pattern still seen in some LDCs today.
+        </p>
+      </div>
+      <img src="https://images.unsplash.com/photo-1594996400171-53f95c24d04b">
+    </div>
+  </section>
+
+  <!-- SPREAD OF AGRICULTURE -->
+  <section>
+    <div class="content">
+      <img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6">
+      <div>
+        <h2>Spreading of Agricultural Techniques</h2>
+        <p>
+          Agricultural tools and knowledge spread through migration and contact between
+          societies. As populations moved, they carried farming methods and innovations,
+          allowing agriculture to evolve. Over time, steam‑powered and mechanical tools
+          reduced labor costs and increased efficiency.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MEASURES OF DEVELOPMENT -->
+  <section>
+    <div class="content">
+      <div>
+        <h2>Measures of Development</h2>
+        <p>
+          More developed countries (MDCs) have greater access to advanced agricultural
+          tools due to higher GDP, HDI, and literacy rates. Less developed countries (LDCs)
+          often rely on traditional tools, limiting productivity and economic growth.
+        </p>
+      </div>
+      <img src="https://images.unsplash.com/photo-1605000053393-8f1b4614f0ec">
+    </div>
+  </section>
+
+  <!-- WOMEN IN AGRICULTURE -->
+  <section>
+    <div class="content">
+      <img src="https://images.unsplash.com/photo-1581091870627-3d5cddc11a18">
+      <div>
+        <h2>Women in Agriculture</h2>
+        <p>
+          Women play a critical role in agriculture, especially in peripheral countries.
+          They often form the foundation of agricultural labor and tool usage. As
+          technologies advance, their roles can shift due to economic and social
+          inequalities rooted in historical traditions.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GLOBALIZATION -->
+  <section>
+    <div class="content">
+      <div>
+        <h2>Globalization & Agriculture</h2>
+        <p>
+          Modern farming tools allow farmers to produce more food using fewer resources.
+          Global trade enables food‑deficit countries, such as China, to import essential
+          agricultural products. This interdependence strengthens global food systems
+          while also creating inequalities.
+        </p>
+      </div>
+      <img src="https://images.unsplash.com/photo-1542838132-92c53300491e">
+    </div>
+  </section>
+
+  <!-- TRANSPORTATION -->
+  <section>
+    <div class="content">
+      <img src="https://images.unsplash.com/photo-1605902711622-cfb43c44367f">
+      <div>
+        <h2>Transportation & Trade</h2>
+        <p>
+          Agricultural tools are moved via trucks, trains, and ships. Ports often serve as
+          break‑of‑bulk points where cargo is redistributed inland, improving efficiency
+          and ensuring rapid delivery to farming regions.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEINDUSTRIALIZATION -->
+  <section>
+    <div class="content">
+      <div>
+        <h2>Deindustrialization</h2>
+        <p>
+          When agricultural manufacturing leaves a region, farmers face higher costs and
+          delays. However, some regions adapt by shifting toward agritech services,
+          research, or technological innovation to replace lost industries.
+        </p>
+      </div>
+      <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee">
+    </div>
+  </section>
+
+  <!-- SCRIPT -->
+  <script>
+    const sections = document.querySelectorAll(".content");
+
+    const observer = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+          }
+        });
+      },
+      { threshold: 0.2 }
+    );
+
+    sections.forEach(section => observer.observe(section));
+  </script>
+
+</body>
+</html>
