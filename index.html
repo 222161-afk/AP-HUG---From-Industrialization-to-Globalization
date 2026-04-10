@@ -1,212 +1,800 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <title>Tools of Agriculture & the Industrial Revolution</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tools in Agriculture — The Industrial Revolution</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f5f0e8;
+    --parchment: #ede5d0;
+    --soil: #3d2b1a;
+    --bark: #5c3d1e;
+    --moss: #4a6741;
+    --sage: #7a9e6f;
+    --wheat: #c8a84b;
+    --rust: #b85c2a;
+    --sky: #7fa8b8;
+    --ink: #1e1a14;
+  }
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: "Segoe UI", sans-serif;
-    }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
 
-    body {
-      background: #0f172a;
-      color: #e5e7eb;
-      line-height: 1.7;
-    }
+  html { scroll-behavior: smooth; }
 
-    section {
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 4rem 8%;
-    }
+  body {
+    font-family: 'Lora', Georgia, serif;
+    background-color: var(--cream);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
 
-    .content {
-      max-width: 1100px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 3rem;
-      align-items: center;
-      opacity: 0;
-      transform: translateY(60px);
-      transition: all 0.9s ease;
-    }
+  /* Grain texture overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
 
-    .content.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
+  /* ===== NAV ===== */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(245, 240, 232, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(61,43,26,0.15);
+  }
 
-    h1, h2 {
-      color: #fbbf24;
-      margin-bottom: 1rem;
-    }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-style: italic;
+    color: var(--bark);
+    letter-spacing: 0.02em;
+  }
 
-    h1 {
-      font-size: 3.2rem;
-    }
+  .nav-links {
+    display: flex;
+    gap: 0;
+    list-style: none;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
 
-    p {
-      font-size: 1.05rem;
-      color: #d1d5db;
-    }
+  .nav-links a {
+    text-decoration: none;
+    font-size: 0.7rem;
+    color: var(--bark);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    transition: color 0.2s, background 0.2s;
+    border-radius: 2px;
+  }
 
-    img {
-      width: 100%;
-      border-radius: 16px;
-      box-shadow: 0 25px 50px rgba(0,0,0,0.45);
-      object-fit: cover;
-    }
+  .nav-links a:hover {
+    color: var(--moss);
+    background: rgba(74,103,65,0.08);
+  }
 
-    .hero {
-      text-align: center;
-    }
+  /* ===== HERO ===== */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    background: var(--soil);
+  }
 
-    @media (max-width: 900px) {
-      .content {
-        grid-template-columns: 1fr;
-        text-align: center;
-      }
-    }
-  </style>
+  .hero-bg-lines {
+    position: absolute;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 59px,
+        rgba(200,168,75,0.07) 60px
+      ),
+      repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 59px,
+        rgba(200,168,75,0.05) 60px
+      );
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 2rem;
+    max-width: 800px;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--wheat);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.3s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 10vw, 7rem);
+    font-weight: 700;
+    line-height: 0.9;
+    color: var(--cream);
+    opacity: 0;
+    animation: fadeUp 0.9s ease 0.5s forwards;
+    margin-bottom: 1.2rem;
+  }
+
+  .hero-title span {
+    display: block;
+    color: var(--wheat);
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  .hero-divider {
+    width: 80px;
+    height: 1px;
+    background: var(--wheat);
+    margin: 1.5rem auto;
+    opacity: 0;
+    animation: scaleIn 0.6s ease 0.9s forwards;
+    transform: scaleX(0);
+    transform-origin: center;
+  }
+
+  .hero-sub {
+    font-size: 1.05rem;
+    color: rgba(245,240,232,0.7);
+    font-style: italic;
+    line-height: 1.7;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 1.1s forwards;
+    max-width: 500px;
+    margin: 0 auto 2.5rem;
+  }
+
+  .hero-scroll {
+    opacity: 0;
+    animation: fadeUp 0.8s ease 1.4s forwards;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: var(--wheat);
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+
+  .hero-scroll:hover { opacity: 0.7; }
+
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--wheat), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 1; transform: scaleY(1); }
+    50% { opacity: 0.4; transform: scaleY(0.6); }
+  }
+
+  /* ===== SECTIONS ===== */
+  section {
+    padding: 7rem 2rem;
+    position: relative;
+  }
+
+  section:nth-child(even) {
+    background: var(--parchment);
+  }
+
+  .section-inner {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  /* Reveal on scroll */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.35s; }
+  .reveal-delay-4 { transition-delay: 0.5s; }
+
+  /* Section label */
+  .section-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--wheat);
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 30px;
+    height: 1px;
+    background: var(--wheat);
+  }
+
+  /* Section heading */
+  .section-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--bark);
+    margin-bottom: 2.5rem;
+  }
+
+  .section-heading em {
+    color: var(--moss);
+    font-style: italic;
+  }
+
+  /* Body text */
+  .body-text {
+    font-size: 1.05rem;
+    line-height: 1.85;
+    color: var(--soil);
+    max-width: 680px;
+  }
+
+  .body-text + .body-text {
+    margin-top: 1.2rem;
+  }
+
+  /* Large decorative number */
+  .deco-number {
+    position: absolute;
+    right: -10px;
+    top: -20px;
+    font-family: 'Playfair Display', serif;
+    font-size: 12rem;
+    font-weight: 700;
+    color: rgba(61,43,26,0.04);
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  /* Divider */
+  .section-divider {
+    width: 60px;
+    height: 2px;
+    background: var(--wheat);
+    margin: 2rem 0;
+  }
+
+  /* Two-col layout */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  @media (max-width: 700px) {
+    .two-col { grid-template-columns: 1fr; gap: 2rem; }
+    nav { padding: 0.8rem 1rem; }
+    .nav-links a { font-size: 0.6rem; padding: 5px 7px; }
+  }
+
+  /* Pull quote */
+  .pull-quote {
+    border-left: 3px solid var(--moss);
+    padding: 1.2rem 1.5rem;
+    margin: 2.5rem 0;
+    background: rgba(74,103,65,0.05);
+    border-radius: 0 6px 6px 0;
+  }
+
+  .pull-quote p {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-style: italic;
+    color: var(--bark);
+    line-height: 1.7;
+  }
+
+  /* Tag pills */
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 1.5rem;
+  }
+
+  .tag {
+    padding: 5px 14px;
+    background: rgba(74,103,65,0.1);
+    border: 1px solid rgba(74,103,65,0.25);
+    border-radius: 30px;
+    font-size: 0.82rem;
+    color: var(--moss);
+    letter-spacing: 0.03em;
+  }
+
+  /* Dark section */
+  .dark-section {
+    background: var(--soil) !important;
+    color: var(--cream);
+  }
+
+  .dark-section .section-heading {
+    color: var(--cream);
+  }
+
+  .dark-section .body-text {
+    color: rgba(245,240,232,0.78);
+  }
+
+  .dark-section .section-divider {
+    background: var(--wheat);
+  }
+
+  .dark-section .pull-quote {
+    background: rgba(200,168,75,0.08);
+    border-color: var(--wheat);
+  }
+
+  .dark-section .pull-quote p {
+    color: var(--cream);
+  }
+
+  /* Accent box */
+  .accent-box {
+    background: var(--moss);
+    color: var(--cream);
+    padding: 2rem 2.5rem;
+    border-radius: 8px;
+    margin-top: 2rem;
+  }
+
+  .accent-box p {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: rgba(245,240,232,0.9);
+  }
+
+  .accent-box strong {
+    color: var(--wheat);
+    font-weight: 600;
+    font-style: normal;
+  }
+
+  /* Wheat-accent box */
+  .wheat-box {
+    border: 1px solid var(--wheat);
+    padding: 1.5rem 2rem;
+    border-radius: 6px;
+    margin-top: 1.5rem;
+  }
+
+  .wheat-box p {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: var(--soil);
+  }
+
+  /* Icon decorations (CSS only) */
+  .section-icon {
+    width: 48px;
+    height: 48px;
+    border: 1.5px solid var(--wheat);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    font-size: 1.4rem;
+  }
+
+  .dark-section .section-icon {
+    border-color: rgba(200,168,75,0.5);
+  }
+
+  /* Animated underline heading */
+  .underline-anim {
+    position: relative;
+    display: inline-block;
+  }
+
+  .underline-anim::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--wheat);
+    transition: width 1.2s ease;
+  }
+
+  .reveal.visible .underline-anim::after {
+    width: 100%;
+  }
+
+  /* Progress bar */
+  .reading-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 2px;
+    background: var(--wheat);
+    z-index: 200;
+    width: 0%;
+    transition: width 0.1s linear;
+  }
+
+  /* Footer */
+  footer {
+    background: var(--ink);
+    color: rgba(245,240,232,0.5);
+    text-align: center;
+    padding: 2.5rem 1rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+  }
+
+  footer span {
+    color: var(--wheat);
+  }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes scaleIn {
+    from { transform: scaleX(0); opacity: 0; }
+    to { transform: scaleX(1); opacity: 1; }
+  }
+</style>
 </head>
-
 <body>
 
+<div class="reading-bar" id="readingBar"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Tools in Agriculture</div>
+  <ul class="nav-links">
+    <li><a href="#cottage">Cottage Industry</a></li>
+    <li><a href="#spreading">Spreading</a></li>
+    <li><a href="#measures">Development</a></li>
+    <li><a href="#women">Women</a></li>
+    <li><a href="#globalization">Globalization</a></li>
+    <li><a href="#location">Location</a></li>
+    <li><a href="#transport">Transport</a></li>
+    <li><a href="#deindustrialization">Deindustrialization</a></li>
+  </ul>
+</nav>
+
 <!-- HERO -->
-<section>
-  <div class="content hero show">
-    <div>
-      <h1>Tools of Agriculture</h1>
-      <p>The Agricultural Transformation of the Industrial Revolution</p>
+<section id="hero">
+  <div class="hero-bg-lines"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">AP Human Geography · Industrial Revolution Project</p>
+    <h1 class="hero-title">
+      Tools in
+      <span>Agriculture</span>
+    </h1>
+    <div class="hero-divider"></div>
+    <p class="hero-sub">The Industrial Revolution for agricultural techniques and tools.</p>
+    <a href="#cottage" class="hero-scroll">
+      Scroll
+      <div class="scroll-line"></div>
+    </a>
+  </div>
+</section>
+
+<!-- 1. COTTAGE INDUSTRY -->
+<section id="cottage">
+  <div class="section-inner">
+    <div class="deco-number">01</div>
+
+    <div class="reveal">
+      <div class="section-label">Pre-Revolution</div>
+      <h2 class="section-heading"><span class="underline-anim">Cottage Industry</span><br><em>(Pre-Revolution)</em></h2>
+    </div>
+
+    <div class="section-divider reveal reveal-delay-1"></div>
+
+    <div class="two-col">
+      <div>
+        <p class="body-text reveal reveal-delay-1">
+          Before the industrial revolution, most goods were hand-made, farming tools relied on hand labor, and skilled craftsmen. Examples include hoes, shovels, woven baskets, axes, and plows.
+        </p>
+        <p class="body-text reveal reveal-delay-2">
+          Before industrialization, tools were made by hand and often lasted many years; yields were low per acre. You can still see this today in LDC's. such as Yemen, Madagascar, and Nepal. Most machines in this era were drivin' my man or dribvin my animals. and required lots of labor and input.
+        </p>
+      </div>
+      <div class="reveal reveal-delay-3">
+        <div class="accent-box">
+          <p>Pre-industrial tools were crafted by <strong>skilled craftsmen</strong> using hand labor alone — built to last years, yet limited in the scale of output they could achieve.</p>
+        </div>
+        <div class="tags" style="margin-top:1.5rem;">
+          <span class="tag">Hoes</span>
+          <span class="tag">Shovels</span>
+          <span class="tag">Woven baskets</span>
+          <span class="tag">Axes</span>
+          <span class="tag">Plows</span>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- COTTAGE INDUSTRY -->
-<section>
-  <div class="content">
-    <div>
-      <h2>Cottage Industry (Pre‑Industrial)</h2>
-      <p>
-        Before the Industrial Revolution, farming tools were handmade and relied heavily
-        on human and animal labor. Tools such as hoes, wooden plows, axes, and baskets
-        produced very low yields per acre and required intense manual input.
-      </p>
-    </div>
-    <img src="https://images.unsplash.com/photo-1594996400171-53f95c24d04b?auto=format&fit=crop&w=1000&q=80" alt="Traditional farming tools">
-  </div>
-</section>
+<!-- 2. SPREADING OF AGRICULTURE -->
+<section id="spreading">
+  <div class="section-inner">
+    <div class="deco-number">02</div>
 
-<!-- SPREAD OF AGRICULTURE -->
-<section>
-  <div class="content">
-    <img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=1000&q=80" alt="Agriculture spread">
-    <div>
-      <h2>Spreading of Agricultural Techniques</h2>
-      <p>
-        Agricultural knowledge spread through migration and trade. As societies
-        interacted, tools and farming methods improved. Innovations such as steam‑powered
-        machines helped reduce labor costs and increase output.
-      </p>
+    <div class="reveal">
+      <div class="section-label">Diffusion</div>
+      <h2 class="section-heading"><span class="underline-anim">Spreading of</span><br><em>Agriculture.</em></h2>
+    </div>
+
+    <div class="section-divider reveal reveal-delay-1"></div>
+
+    <p class="body-text reveal reveal-delay-1">
+      Before the industrial revolution, most countries spread agricultural techniques through the movement of people. people moving around, immigrating and emigrating, moved the ideas and the tools.
+    </p>
+
+    <div class="pull-quote reveal reveal-delay-2">
+      <p>"As countries developed, more and more were finding new ways to improve and solve the problems of old agriculture. things like battery or steamed divin matchines. became popular to lower the cost of labor."</p>
     </div>
   </div>
 </section>
 
-<!-- MEASURES OF DEVELOPMENT -->
-<section>
-  <div class="content">
-    <div>
-      <h2>Measures of Development</h2>
-      <p>
-        More developed countries (MDCs) possess advanced agricultural tools due to higher
-        GDP, HDI, and literacy rates. Less developed countries (LDCs) often rely on
-        traditional tools, limiting productivity and economic growth.
-      </p>
-    </div>
-    <img src="https://images.unsplash.com/photo-1605000053393-8f1b4614f0ec?auto=format&fit=crop&w=1000&q=80" alt="Modern agriculture">
-  </div>
-</section>
+<!-- 3. MEASURES OF DEVELOPMENT -->
+<section id="measures">
+  <div class="section-inner">
+    <div class="deco-number">03</div>
 
-<!-- WOMEN IN AGRICULTURE -->
-<section>
-  <div class="content">
-    <img src="https://images.unsplash.com/photo-1581091870627-3d5cddc11a18?auto=format&fit=crop&w=1000&q=80" alt="Women working in agriculture">
-    <div>
-      <h2>Women in Agriculture</h2>
-      <p>
-        Women play a crucial role in agriculture, especially in peripheral countries.
-        While modernization changes labor dynamics, women historically formed the
-        foundation of agricultural production and tool usage.
-      </p>
+    <div class="reveal">
+      <div class="section-label">Global Context</div>
+      <h2 class="section-heading"><span class="underline-anim">Measures of</span><br><em>Development</em></h2>
     </div>
-  </div>
-</section>
 
-<!-- GLOBALIZATION -->
-<section>
-  <div class="content">
-    <div>
-      <h2>Globalization & Agriculture</h2>
-      <p>
-        Global trade allows countries to specialize and share agricultural resources.
-        Food‑deficit countries rely on imports, creating economic interdependence while
-        improving efficiency and food availability.
-      </p>
-    </div>
-    <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1000&q=80" alt="Global trade">
-  </div>
-</section>
+    <div class="section-divider reveal reveal-delay-1"></div>
 
-<!-- TRANSPORTATION -->
-<section>
-  <div class="content">
-    <img src="https://images.unsplash.com/photo-1605902711622-cfb43c44367f?auto=format&fit=crop&w=1000&q=80" alt="Cargo transportation">
-    <div>
-      <h2>Transportation & Trade</h2>
-      <p>
-        Agricultural tools are transported by truck, rail, and ship.
-        Break‑of‑bulk points such as ports allow efficient redistribution to farming
-        regions worldwide.
-      </p>
+    <div class="two-col">
+      <div>
+        <p class="body-text reveal reveal-delay-1">
+          All countries are involved in agriculture in some way; however, MDCs have more advanced farming tools. Most countries with advanced agricultural tools and techniques are MDC's.
+        </p>
+        <p class="body-text reveal reveal-delay-2">
+          MDCs have a higher GDP, HDI, and literacy rate, allowing them more funding to develop advanced farming tools, while LDCs have a lower GDP, HDI, and literacy rate, often having to rely on primitive agricultural tools.
+        </p>
+      </div>
+      <div class="reveal reveal-delay-3">
+        <div class="wheat-box">
+          <p><strong style="font-family:'Playfair Display',serif;color:var(--bark);display:block;margin-bottom:0.5rem;font-size:1rem;">MDCs</strong>Higher GDP · Higher HDI · Higher literacy → Advanced tools &amp; funding</p>
+        </div>
+        <div class="wheat-box" style="margin-top:1rem;">
+          <p><strong style="font-family:'Playfair Display',serif;color:var(--rust);display:block;margin-bottom:0.5rem;font-size:1rem;">LDCs</strong>Lower GDP · Lower HDI · Lower literacy → Primitive agricultural tools</p>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- DEINDUSTRIALIZATION -->
-<section>
-  <div class="content">
-    <div>
-      <h2>Deindustrialization</h2>
-      <p>
-        When manufacturing leaves a region, farmers face higher costs and delays.
-        However, some economies adapt by investing in agritech, research, and service‑based
-        agricultural industries.
-      </p>
+<!-- 4. WOMEN IN AGRICULTURE -->
+<section id="women" class="dark-section">
+  <div class="section-inner">
+    <div class="deco-number" style="color:rgba(200,168,75,0.06)">04</div>
+
+    <div class="reveal">
+      <div class="section-label">Gender &amp; Labor</div>
+      <h2 class="section-heading"><span class="underline-anim">Women in</span><br><em>Agriculture</em></h2>
     </div>
-    <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=80" alt="Abandoned industrial site">
+
+    <div class="section-divider reveal reveal-delay-1"></div>
+
+    <div class="two-col">
+      <div>
+        <p class="body-text reveal reveal-delay-1">
+          Women play a big role in the agricultural tools sector; they begin to play less and less of a role as tools and techniques improve. In most cases, women start the foundation, and then men carry out the rest, since historically, men hold more power, and it's hard to change that because it's based on religious beliefs.
+        </p>
+      </div>
+      <div>
+        <p class="body-text reveal reveal-delay-2">
+          In peripheral countries, opportunities for women often tend to be in agriculture, farming, and material extraction. While in core countries, opportunities range from defining agricultural tools to effective finances. And even though they don't get paid as much, they still play a crucial role in agricultural techniques.
+        </p>
+      </div>
+    </div>
+
+    <div class="pull-quote reveal reveal-delay-3" style="margin-top:2rem;">
+      <p>"Even though they don't get paid as much, they still play a crucial role in agricultural techniques."</p>
+    </div>
   </div>
 </section>
+
+<!-- 5. GLOBALIZATION -->
+<section id="globalization">
+  <div class="section-inner">
+    <div class="deco-number">05</div>
+
+    <div class="reveal">
+      <div class="section-label">Global Economy</div>
+      <h2 class="section-heading"><span class="underline-anim">Globalization</span><br><em>and its Effects</em></h2>
+    </div>
+
+    <div class="section-divider reveal reveal-delay-1"></div>
+
+    <div class="two-col">
+      <div>
+        <p class="body-text reveal reveal-delay-1">
+          Farmers can produce more food using fewer resources, increasing yields and efficiency.
+        </p>
+        <p class="body-text reveal reveal-delay-2">
+          Offshoring: occurs in agriculture by moving agricultural products to a country that needs or wants these products. For example, China, which is in a food deficit, often imports additional food from abroad to provide for its people.
+        </p>
+        <p class="body-text reveal reveal-delay-3">
+          Economic interdependence in agricultural techniques across countries can develop a divide in their farmig.
+        </p>
+      </div>
+      <div class="reveal reveal-delay-3">
+        <div class="accent-box">
+          <p>Offshoring in agriculture moves products from surplus nations to those in <strong>food deficit</strong> — tying global economies together through the most fundamental of human needs: food.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. INDUSTRIAL LOCATION -->
+<section id="location">
+  <div class="section-inner">
+    <div class="deco-number">06</div>
+
+    <div class="reveal">
+      <div class="section-label">Origins &amp; Placement</div>
+      <h2 class="section-heading"><span class="underline-anim">Industrial</span><br><em>Location</em></h2>
+    </div>
+
+    <div class="section-divider reveal reveal-delay-1"></div>
+
+    <p class="body-text reveal reveal-delay-1">
+      Agricultural tools were originally used before the industrial revolution, made at home and then used at home or sold at the market. techniques are produced through trial and error and then spread through the movement of ideas and people.
+    </p>
+
+    <div class="pull-quote reveal reveal-delay-2">
+      <p>"Farms money acesstotechniques and labor, and the environmental effects of these techniques are used, forcing people to adapt different techniques."</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7. TRANSPORTATION AND TRADE -->
+<section id="transport">
+  <div class="section-inner">
+    <div class="deco-number">07</div>
+
+    <div class="reveal">
+      <div class="section-label">Movement of Goods</div>
+      <h2 class="section-heading"><span class="underline-anim">Transportation</span><br><em>and Trade</em></h2>
+    </div>
+
+    <div class="section-divider reveal reveal-delay-1"></div>
+
+    <div class="two-col">
+      <div>
+        <p class="body-text reveal reveal-delay-1">
+          Agricultural tools and equipment are transported by truck for regional delivery, by ship for international trade, and by train for domestic shipments.
+        </p>
+        <p class="body-text reveal reveal-delay-2">
+          A break-of-bulk point could be a port where cargo is unloaded from ships and loaded onto trucks or trains for inland distribution.
+        </p>
+        <p class="body-text reveal reveal-delay-3">
+          This improves efficiency by allowing large shipments to be divided and sent quickly to diffrent farming regions.
+        </p>
+      </div>
+      <div class="reveal reveal-delay-3">
+        <div class="wheat-box">
+          <p style="margin-bottom:0.8rem;"><strong style="font-family:'Playfair Display',serif;color:var(--bark);">By Truck</strong> — Regional delivery</p>
+          <p style="margin-bottom:0.8rem;"><strong style="font-family:'Playfair Display',serif;color:var(--bark);">By Ship</strong> — International trade</p>
+          <p><strong style="font-family:'Playfair Display',serif;color:var(--bark);">By Train</strong> — Domestic shipments</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. DEINDUSTRIALIZATION -->
+<section id="deindustrialization" class="dark-section">
+  <div class="section-inner">
+    <div class="deco-number" style="color:rgba(200,168,75,0.06)">08</div>
+
+    <div class="reveal">
+      <div class="section-label">Economic Shift</div>
+      <h2 class="section-heading"><span class="underline-anim">Deindustialization</span></h2>
+    </div>
+
+    <div class="section-divider reveal reveal-delay-1"></div>
+
+    <div class="two-col">
+      <div>
+        <p class="body-text reveal reveal-delay-1">
+          If production leaves a region, farmers face delays and higher costs for equipment. Job loss in manufacturing reduces income and taxes, which can hurt supporting businesses and the regional economy.
+        </p>
+      </div>
+      <div>
+        <p class="body-text reveal reveal-delay-2">
+          Technology, agritech services, or agriculture research and development may replace the lost manufacturing sector.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Tools in Agriculture &nbsp;·&nbsp; <span>The Industrial Revolution</span> &nbsp;·&nbsp; AP Human Geography</p>
+</footer>
 
 <script>
-  const sections = document.querySelectorAll(".content");
+  // Reading progress bar
+  const bar = document.getElementById('readingBar');
+  window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (scrollTop / docHeight * 100) + '%';
+  });
 
-  const observer = new IntersectionObserver(entries => {
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
-        entry.target.classList.add("show");
+        entry.target.classList.add('visible');
       }
     });
-  }, { threshold: 0.2 });
+  }, { threshold: 0.12 });
 
-  sections.forEach(section => observer.observe(section));
+  reveals.forEach(el => observer.observe(el));
 </script>
-
 </body>
 </html>
